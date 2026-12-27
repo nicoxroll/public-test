@@ -15,8 +15,9 @@ def enviar_notificaciones_legacy(usuarios):
     """
     print("--- Iniciando envío de notificaciones (Sistema Legacy) ---")
     for usuario in usuarios:
-        # Si no existe 'nombre_completo', esto lanzaría un KeyError
-        print(f"Enviando notificación a: {usuario['nombre_completo']}")
+        # Si no existe 'nombre_completo', usar 'Usuario sin nombre'
+        nombre = usuario.get('nombre_completo', 'Usuario sin nombre')
+        print(f"Enviando notificación a: {nombre}")
     print("--- Proceso finalizado ---")
 
 # 3. CAPA DE COMPATIBILIDAD (El "Adapter")
