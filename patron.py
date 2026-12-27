@@ -9,6 +9,9 @@ class NuevoServicioUsuarios:
 
 # 2. FUNCIÓN LEGACY (El código antiguo que no quieres o no puedes tocar)
 def enviar_notificaciones_legacy(usuarios):
+    if not usuarios:
+        print('No hay usuarios')
+        return
     """
     Esta función solo entiende el formato antiguo:
     Espera una lista de dicts con la clave 'nombre_completo'
